@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個別指導塾 スタディ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1a2a4a;--blue:#2a5298;--sky:#4a90d9;--gold:#e8a020;--ink:#1a1a1a;--cream:#f5f8ff;--muted:#5a6a7a;--border:#c8d8e8}
+html{scroll-behavior:smooth}body{font-family:'Noto Sans JP',sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;border-bottom:3px solid var(--gold)}
+.nav-logo{color:#fff;font-family:'Noto Serif JP',serif;font-size:1.05rem;letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:1.5rem}.nav-links a{color:rgba(255,255,255,.75);font-size:.8rem;font-weight:600;letter-spacing:.04em;transition:color .15s}.nav-links a:hover{color:var(--gold)}
+.hero-slider{position:relative;width:100vw;height:56.25vw;z-index:0;overflow:hidden}
+.slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}.slide.active{opacity:1}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3),rgba(0,0,0,.65))}
+.slide-cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Noto Serif JP',serif;font-size:clamp(1.6rem,3.5vw,2.8rem);letter-spacing:.08em;text-align:center;padding:2rem;text-shadow:0 2px 20px rgba(0,0,0,.5);z-index:2;line-height:1.5}
+.hero-front{position:relative;z-index:10;height:56.25vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5rem;text-align:center;pointer-events:none}
+.hero-catch{color:#fff;font-family:'Noto Serif JP',serif;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:.08em;text-shadow:0 3px 20px rgba(0,0,0,.6);margin-bottom:1.2rem;line-height:1.5}
+.hero-sub{color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:1.5rem;letter-spacing:.04em}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.hero-badge{padding:5px 14px;background:rgba(232,160,32,.85);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.04em;border-radius:2px}
+.hero-btn{pointer-events:all;display:inline-block;background:var(--gold);color:#fff;padding:.9rem 2.5rem;font-size:.9rem;font-weight:700;letter-spacing:.06em;transition:background .15s;border-radius:2px}
+.hero-btn:hover{background:#c88010}
+.main-content{position:relative;z-index:10;background:#fff;margin-top:0}
+section{padding:5rem 2rem}.container{max-width:1100px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:3rem}
+.sec-eye{display:block;font-size:.72rem;letter-spacing:.25em;color:var(--sky);font-weight:700;margin-bottom:.4rem}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:700;color:var(--navy);display:block;margin-bottom:.2rem}
+.sec-div{width:40px;height:3px;background:var(--gold);margin:.8rem auto}
+.bg-cream{background:var(--cream)}.bg-navy{background:var(--navy)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.info-strip{background:var(--blue);padding:1rem 2rem}
+.info-strip .container{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center}
+.info-item{text-align:center;color:#fff}.info-item .ilbl{font-size:.68rem;opacity:.7;letter-spacing:.1em;margin-bottom:.2rem}
+.info-item .ival{font-size:.95rem;font-weight:700}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-msg{background:#fff;border-left:4px solid var(--gold);padding:1.4rem;font-size:.9rem;line-height:2.1;color:var(--muted);margin-bottom:1.2rem}
+.about-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.about-tbl td{padding:.7rem .8rem;border-bottom:1px solid var(--border);vertical-align:top}
+.about-tbl td:first-child{width:100px;font-weight:700;color:var(--navy)}
+.grade-chip{display:inline-block;background:#e0ecff;color:var(--navy);font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:20px;margin:3px}
+.subject-chip{display:inline-block;background:#fff3d0;color:#7a5000;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:20px;margin:3px;border:1px solid #f0d080}
+.str-card{background:#fff;border-top:3px solid var(--blue);border-radius:2px;padding:1.5rem;box-shadow:0 2px 12px rgba(42,82,152,.07)}
+.str-icon{font-size:1.2rem;color:var(--gold);margin-bottom:.5rem;font-weight:900}
+.str-card h3{font-size:.93rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}.str-card p{font-size:.84rem;color:var(--muted);line-height:1.8}
+.course-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 16px rgba(42,82,152,.09);border:1px solid var(--border)}
+.course-body{padding:1.2rem}
+.course-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.course-grade{background:#e0ecff;color:var(--navy);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px}
+.course-freq{background:#fff3d0;color:#7a5000;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px}
+.course-body h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.course-subj{font-size:.82rem;color:var(--sky);font-weight:600;margin-bottom:.4rem}
+.course-body p{font-size:.84rem;color:var(--muted);line-height:1.8}
+.course-price{margin-top:.75rem;font-size:1.05rem;font-weight:700;color:var(--blue);background:#e0ecff;padding:.5rem .75rem;border-radius:4px;display:inline-block}
+.flow-card{display:flex;gap:1.5rem;align-items:flex-start;background:#fff;border-radius:4px;padding:1.4rem;box-shadow:0 2px 8px rgba(42,82,152,.07);border-left:4px solid var(--blue)}
+.flow-num{min-width:44px;height:44px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:700;flex-shrink:0}
+.flow-body h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}.flow-body p{font-size:.87rem;color:var(--muted);line-height:1.8}
+.results-wrap{background:var(--navy);border-radius:4px;padding:2.5rem;color:#fff}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:1.5rem}
+.result-card{background:rgba(255,255,255,.08);border:1px solid rgba(232,160,32,.3);border-radius:4px;padding:1rem;text-align:center}
+.result-school{font-family:'Noto Serif JP',serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.result-dept{font-size:.78rem;color:rgba(255,255,255,.6);margin-bottom:.4rem}
+.result-meta{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:rgba(255,255,255,.5)}
+.result-count{background:var(--gold);color:#fff;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:.3rem}
+.teacher-card{background:#fff;border-radius:4px;padding:1.8rem;text-align:center;box-shadow:0 2px 16px rgba(42,82,152,.08);border-top:3px solid var(--blue)}
+.teacher-role{font-size:.75rem;color:var(--sky);font-weight:700;letter-spacing:.06em;margin-bottom:.3rem}
+.teacher-name{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.teacher-subj{display:inline-block;background:#e0ecff;color:var(--navy);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:.6rem}
+.teacher-bio{font-size:.83rem;color:var(--muted);line-height:1.9}
+.rec-box{background:var(--navy);color:#fff;border-radius:4px;padding:3rem;max-width:680px;margin:0 auto;text-align:center;border-top:4px solid var(--gold)}
+.rec-title{font-family:'Noto Serif JP',serif;font-size:1.5rem;color:var(--gold);margin-bottom:1rem}
+.bl-item{padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--border)}
+.bl-date{font-size:.8rem;color:var(--sky);font-weight:700;margin-bottom:.4rem}
+.bl-title{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.bl-body{font-size:.88rem;color:var(--muted);line-height:1.9}
+.cmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem}
+.cmt{background:#fff;border-top:3px solid var(--blue);border-radius:2px;padding:1.4rem;text-align:center;box-shadow:0 2px 12px rgba(42,82,152,.07)}
+.cmt-icon{font-size:1.8rem;margin-bottom:.5rem}
+.cmt-lbl{font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:.2rem}
+.cmt-val{font-size:1rem;font-weight:700}
+form{display:flex;flex-direction:column;gap:.9rem;max-width:640px;margin:0 auto}
+form input,form textarea,form select{padding:.85rem 1rem;border:1.5px solid var(--border);border-radius:4px;font-size:.9rem;font-family:inherit;background:var(--cream);color:var(--ink)}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--blue)}
+form textarea{min-height:120px;resize:vertical}
+.form-btn{background:var(--blue);color:#fff;border:none;padding:.95rem;font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.06em;transition:background .15s;border-radius:2px}
+.form-btn:hover{background:var(--navy)}
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:4rem 2rem;text-align:center;border-top:3px solid var(--gold)}
+.ft-name{font-family:'Noto Serif JP',serif;font-size:1.15rem;color:#fff;letter-spacing:.06em;margin-bottom:1.2rem}
+footer p{font-size:.8rem;margin:.25rem 0}
+.ft-copy{margin-top:2rem;font-size:.72rem;opacity:.35}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:768px){.about-grid,.cmt-grid{grid-template-columns:1fr}.nav-links{display:none}section{padding:3.5rem 1.2rem}}
+
+/* ===== スマホ対応 by YUSHIRO STUDIO ===== */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.nav-toggle span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:all .25s;}
+.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;z-index:998;flex-direction:column;padding:1rem 1.5rem 1.5rem;}
+.nav-mobile.open{display:flex;}
+.nav-mobile a{padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+nav{padding:0 1rem!important;}
+.nav-links{display:none!important;}
+.nav-toggle{display:flex!important;}
+.hero,.about-grid,.template-intro,.contact-inner,[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+.grid3,.grid4,.reasons-grid,.plans-grid,.works-grid,.templates-grid,.str-grid,.menu-grid,.case-grid{grid-template-columns:1fr!important;}
+.flow-steps{grid-template-columns:1fr 1fr!important;}
+.flow-steps::before{display:none!important;}
+.step-card{flex-direction:column!important;gap:1rem!important;}
+h1,.hero-title,.hero-catch,.sec-ja{font-size:clamp(1.4rem,5vw,2.2rem)!important;}
+h2,.plan-name{font-size:clamp(1rem,4vw,1.4rem)!important;}
+section{padding:3rem 1.2rem!important;}
+.hero-wood-panel,.hero-left{padding:3rem 1.2rem!important;}
+.hero-right{padding:2.5rem 1.2rem!important;}
+.contact-form-wrap,[class*="form-wrap"]{padding:1.5rem!important;}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+input,textarea,select{font-size:16px!important;}
+}
+@media(max-width:600px){
+.flow-steps{grid-template-columns:1fr!important;}
+}
+
+
+.ys-nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;
+padding:6px;background:none;border:none;z-index:1001;}
+.ys-nav-toggle span{display:block;width:22px;height:2px;
+background:currentColor;border-radius:2px;transition:all .25s;}
+.ys-nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.ys-nav-toggle.open span:nth-child(2){opacity:0;}
+.ys-nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.ys-nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;
+background:rgba(250,246,240,.98);z-index:999;flex-direction:column;
+padding:1rem 1.5rem 1.5rem;border-bottom:2px solid rgba(0,0,0,.1);}
+.ys-nav-mobile.open{display:flex;}
+.ys-nav-mobile a{padding:.75rem 0;border-bottom:1px solid rgba(0,0,0,.08);
+font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+  .ys-nav-toggle{display:flex!important;}
+}
+</style></head><body>
+<nav>
+  <div class="nav-logo"><span>📚</span>個別指導塾 スタディ</div>
+  <div class="nav-links">
+    <a href="#about">塾について</a>
+    <a href="#courses">コース・料金</a>
+    <a href="#results">合格実績</a>
+    <a href="#teachers">講師紹介</a>
+    <a href="#blog">お知らせ</a>
+    <a href="#contact">無料体験・お問い合わせ</a>
+  </div>
+
+  <button class="ys-nav-toggle" id="ysNavToggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+</nav>
+<div class="ys-nav-mobile" id="ysNavMobile">
+  <a href="#about" onclick="ysCloseMenu()">塾について</a>
+  <a href="#courses" onclick="ysCloseMenu()">コース・料金</a>
+  <a href="#results" onclick="ysCloseMenu()">合格実績</a>
+  <a href="#teachers" onclick="ysCloseMenu()">講師紹介</a>
+  <a href="#blog" onclick="ysCloseMenu()">お知らせ</a>
+  <a href="#contact" onclick="ysCloseMenu()">無料体験・お問い合わせ</a>
+</div>
+
+<div class="hero-slider"><div class="slide active" style="background-color:#1a2a4a"><div class="slide-overlay"></div><div class="slide-cap">一人ひとりの可能性を、最大限に引き出す。</div></div><div class="slide" style="background-color:#0e1e3a"><div class="slide-overlay"></div><div class="slide-cap">わかる喜びが、やる気を生む。</div></div><div class="slide" style="background-color:#1a1a3a"><div class="slide-overlay"></div><div class="slide-cap">地域No.1の合格実績</div></div></div>
+<div class="hero-front">
+  <p class="hero-catch">一人ひとりの可能性を、最大限に引き出す。</p>
+  <p class="hero-sub">個別指導塾 スタディ / —</p>
+  <div class="hero-badges">
+    <span class="hero-badge">小学生</span><span class="hero-badge">中学生</span><span class="hero-badge">高校生</span>
+  </div>
+  <a href="#contact" class="hero-btn">✏️ 無料体験授業に申し込む</a>
+</div>
+<div class="info-strip"><div class="container">
+  <div class="info-item"><div class="ilbl">📞 TEL</div><div class="ival">—</div></div>
+  <div class="info-item"><div class="ilbl">🕐 授業時間</div><div class="ival">—</div></div>
+  <div class="info-item"><div class="ilbl">📍 アクセス</div><div class="ival">—</div></div>
+  <div class="info-item"><div class="ilbl">🚗 駐車場</div><div class="ival">—</div></div>
+</div></div>
+<div class="main-content">
+<section id="about" class="bg-cream"><div class="container">
+  <div class="sec-head reveal"><span class="sec-eye">ABOUT</span><span class="sec-title">塾について</span><div class="sec-div"></div></div>
+  <div class="about-grid reveal">
+    <div>
+      <div class="about-msg" style="white-space:pre-line">地域の皆様の学力向上を全力でサポートします。</div>
+      <div style="margin-top:1rem"><p style="font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:.5rem">📚 対応科目</p><span class="subject-chip">英語</span><span class="subject-chip">数学</span><span class="subject-chip">国語</span><span class="subject-chip">理科</span><span class="subject-chip">社会</span></div>
+      <div style="margin-top:.8rem"><p style="font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:.5rem">🎓 対応学年</p><span class="grade-chip">小学生</span><span class="grade-chip">中学生</span><span class="grade-chip">高校生</span></div>
+    </div>
+    <div><table class="about-tbl">
+      <tr><td>塾名</td><td>個別指導塾 スタディ</td></tr>
+      <tr><td>開業</td><td>—</td></tr>
+      <tr><td>塾長</td><td>—</td></tr>
+      <tr><td>講師数</td><td>—</td></tr>
+      <tr><td>所在地</td><td>—</td></tr>
+      <tr><td>電話</td><td>—</td></tr>
+      <tr><td>時間</td><td>—</td></tr>
+    </table></div>
+  </div>
+  <div style="margin-top:3rem"><div class="sec-head" style="margin-bottom:1.5rem"><span class="sec-eye">FEATURES</span><span class="sec-title">当塾の特徴</span><div class="sec-div"></div></div><div class="grid3 reveal"><div class="str-card"><div class="str-icon">✓</div><h3>完全個別指導</h3><p>一人ひとりの学力・目標・ペースに合わせた完全オーダーメイドの授業を実施。苦手科目も着実に克服できます。</p></div><div class="str-card"><div class="str-icon">✓</div><h3>少人数制クラス</h3><p>少人数だからこそ、一人ひとりに目が届く丁寧な指導が可能。わからない箇所をその場で解消します。</p></div><div class="str-card"><div class="str-icon">✓</div><h3>定期テスト対策</h3><p>学校の定期テスト前は特別対策授業を実施。前回より確実に点数アップを目指します。</p></div></div></div>
+</div></section>
+
+<section id="courses"><div class="container"><div class="sec-head reveal"><span class="sec-eye">COURSES & FEES</span><span class="sec-title">コース・料金</span><div class="sec-div"></div></div><div class="grid3 reveal"><div class="course-card"><div style="height:160px;background:linear-gradient(135deg,#1a2a4a,#2a5298);display:flex;align-items:center;justify-content:center;font-size:3rem">📖</div><div class="course-body"><div class="course-meta"><span class="course-grade">中学生</span><span class="course-freq">週2回（1回80分）</span></div><h3>中学生 個別指導コース</h3><p class="course-subj">📚 英語・数学・国語・理科・社会</p><p>定期テスト対策から高校受験まで完全個別対応。一人ひとりに専用カリキュラムを作成します。</p><div class="course-price">月額 18,700円〜</div></div></div><div class="course-card"><div style="height:160px;background:linear-gradient(135deg,#1a2a4a,#2a5298);display:flex;align-items:center;justify-content:center;font-size:3rem">✏️</div><div class="course-body"><div class="course-meta"><span class="course-grade">中学3年</span><span class="course-freq">週3〜5回</span></div><h3>高校受験 特訓コース</h3><p class="course-subj">📚 5科目全対応</p><p>志望校合格に向けた集中カリキュラム。過去問演習・弱点補強を徹底指導します。</p><div class="course-price">月額 29,700円〜</div></div></div><div class="course-card"><div style="height:160px;background:linear-gradient(135deg,#1a2a4a,#2a5298);display:flex;align-items:center;justify-content:center;font-size:3rem">🔬</div><div class="course-body"><div class="course-meta"><span class="course-grade">小学生</span><span class="course-freq">週2回（1回60分）</span></div><h3>小学生 学習習慣コース</h3><p class="course-subj">📚 算数・国語</p><p>勉強の基礎・学習習慣を楽しく身につけるコース。宿題サポートも行います。</p><div class="course-price">月額 11,000円〜</div></div></div></div><div style="margin-top:3.5rem"><div class="sec-head" style="margin-bottom:1.5rem"><span class="sec-eye">FLOW</span><span class="sec-title">入塾までの流れ</span><div class="sec-div"></div></div><div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:1rem"><div class="flow-card"><div class="flow-num">1</div><div class="flow-body"><h3>STEP 1 お問い合わせ</h3><p>電話・メール・LINEでお気軽にお問い合わせください。授業内容や料金についてご説明します。</p></div></div><div class="flow-card"><div class="flow-num">2</div><div class="flow-body"><h3>STEP 2 無料体験授業</h3><p>実際の授業を体験！お子様の学力や目標をヒアリングし、最適なコースをご提案します。</p></div></div><div class="flow-card"><div class="flow-num">3</div><div class="flow-body"><h3>STEP 3 カリキュラム作成</h3><p>体験後、お子様専用の学習カリキュラムを作成します。目標・ペース・弱点に合わせて設計。</p></div></div><div class="flow-card"><div class="flow-num">4</div><div class="flow-body"><h3>STEP 4 入塾・授業スタート</h3><p>入塾手続き完了後、すぐに授業開始！保護者の方へも定期的に学習状況をご報告します。</p></div></div></div></div></div></section>
+
+<section id="results" class="bg-cream"><div class="container"><div class="sec-head reveal"><span class="sec-eye">ACHIEVEMENTS</span><span class="sec-title">合格実績・進学実績</span><div class="sec-div"></div></div><div class="results-wrap reveal"><p style="font-size:.85rem;color:rgba(255,255,255,.5);text-align:center;margin-bottom:.5rem">※当塾生徒の合格実績（本人・保護者の承諾を得て掲載）</p><div class="result-grid"><div class="result-card"><div class="result-school">北海道大学</div><div class="result-dept">工学部</div><div class="result-meta"><span>2024年</span> <span class="result-count">2名</span></div></div><div class="result-card"><div class="result-school">苫小牧東高校</div><div class="result-meta"><span>2024年</span> <span class="result-count">12名</span></div></div><div class="result-card"><div class="result-school">苫小牧西高校</div><div class="result-meta"><span>2024年</span> <span class="result-count">8名</span></div></div><div class="result-card"><div class="result-school">北海道科学大学</div><div class="result-meta"><span>2024年</span> <span class="result-count">5名</span></div></div></div></div></div></section>
+
+<section id="teachers"><div class="container"><div class="sec-head reveal"><span class="sec-eye">TEACHERS</span><span class="sec-title">講師紹介</span><div class="sec-div"></div></div><div class="grid3 reveal"><div class="teacher-card"><div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#1a2a4a,#2a5298);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem">👨‍🏫</div><div class="teacher-role">塾長・英語担当</div><div class="teacher-name">山田 塾長</div><div class="teacher-subj">英語・国語</div><p class="teacher-bio">東京大学卒。英語教育歴15年。TOEIC990点。生徒の「わかった！」の瞬間が大好きです。</p></div><div class="teacher-card"><div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#1a2a4a,#2a5298);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem">👨‍🏫</div><div class="teacher-role">数学・理科担当</div><div class="teacher-name">佐藤 先生</div><div class="teacher-subj">数学・理科</div><p class="teacher-bio">北海道大学理学部卒。数学・物理を中心に高校受験〜大学受験まで幅広く対応。</p></div><div class="teacher-card"><div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#1a2a4a,#2a5298);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem">👨‍🏫</div><div class="teacher-role">社会・国語担当</div><div class="teacher-name">田中 先生</div><div class="teacher-subj">社会・国語</div><p class="teacher-bio">北海道教育大学卒。わかりやすい解説が好評。定期テスト対策が得意です。</p></div></div></div></section>
+
+<section id="blog" class="bg-cream"><div class="container"><div class="sec-head reveal"><span class="sec-eye">NEWS & BLOG</span><span class="sec-title">お知らせ・ブログ</span><div class="sec-div"></div></div><div style="max-width:800px;margin:0 auto"><div class="bl-item"><p class="bl-date">2024-06-01</p><h4 class="bl-title">2024年度 春の合格速報！北大・道内難関校に多数合格！</h4><p class="bl-body">今年度も多くの生徒さんが志望校に合格しました。日々の頑張りが実を結んだ結果です。来年度の受験生も一緒に頑張りましょう！</p></div></div></div></section>
+
+<section><div class="container"><div class="sec-head reveal"><span class="sec-eye">RECRUIT</span><span class="sec-title">講師募集</span><div class="sec-div"></div></div>
+<div class="rec-box reveal"><p class="rec-title">✏️ 講師 募集中</p><p style="white-space:pre-line;opacity:.8;line-height:1.9;margin-bottom:1.5rem">講師募集中。詳細はお問い合わせください。</p><a href="#contact" style="display:inline-block;background:var(--gold);color:#fff;padding:.85rem 2.5rem;font-weight:700;letter-spacing:.06em;border-radius:2px">応募・詳細はこちら →</a></div></div></section>
+
+<section id="contact" class="bg-cream"><div class="container">
+  <div class="sec-head reveal"><span class="sec-eye">CONTACT & FREE TRIAL</span><span class="sec-title">無料体験・お問い合わせ</span><div class="sec-div"></div></div>
+  <div style="max-width:680px;margin:0 auto">
+    <div class="cmt-grid reveal">
+      <div class="cmt"><div class="cmt-icon">📞</div><div class="cmt-lbl">お電話でのご相談</div><div class="cmt-val">—</div><p style="font-size:.75rem;color:var(--muted);margin-top:.3rem">—</p></div>
+      <div class="cmt"><div class="cmt-icon">✉️</div><div class="cmt-lbl">メールフォーム</div><div class="cmt-val" style="font-size:.85rem;color:var(--muted)">下記フォームよりどうぞ</div></div>
+    </div>
+    <div class="reveal"><form onsubmit="alert('お問い合わせありがとうございます。2営業日以内にご連絡いたします。');return false;"><input type="text" name="お名前（保護者名）" placeholder="お名前（保護者名）*" required><input type="text" name="お子様のお名前・学年" placeholder="お子様のお名前・学年（例：田中花子 中学2年）"><input type="tel" name="電話番号" placeholder="電話番号 *" required><input type="email" name="メールアドレス" placeholder="メールアドレス"><select name="お問い合わせ種別"><option value="">--- お問い合わせ種別 ---</option><option>無料体験授業の申し込み</option><option>コース・料金について</option><option>入塾のご相談</option><option>講師応募</option><option>その他</option></select><textarea name="ご質問・ご要望" placeholder="ご質問・ご要望をお気軽にどうぞ"></textarea><button type="submit" class="form-btn">送信する</button></form></div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="ft-name">📚 個別指導塾 スタディ</div>
+  <p>—</p>
+  <p>TEL: —</p>
+  <p>—</p>
+  <div class="ft-copy">&copy; 2026 個別指導塾 スタディ All Rights Reserved.</div>
+</footer>
+</div>
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+var _si=0,_ss=document.querySelectorAll('.slide');function _sn(){_ss[_si].classList.remove('active');_si=(_si+1)%_ss.length;_ss[_si].classList.add('active');}setInterval(_sn,4000);
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById("ysNavToggle");
+  var m=document.getElementById("ysNavMobile");
+  if(!t||!m) return;
+  t.addEventListener("click",function(){
+    t.classList.toggle("open");
+    m.classList.toggle("open");
+  });
+  window.ysCloseMenu=function(){
+    t.classList.remove("open");
+    m.classList.remove("open");
+  };
+})();
+</script>
+</body></html>
